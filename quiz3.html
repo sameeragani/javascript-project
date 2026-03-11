@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Result</title>
+<style>
+body { display:flex; flex-direction:column; justify-content:center; align-items:center; height:100vh; margin:0; background:#808080; color:#fff; font-family:Arial,sans-serif; text-align:center; }
+h1 { font-size:2em; margin-bottom:20px; }
+h2 { margin-bottom:15px; }
+p { font-size:1.2em; font-style:italic; }
+button { padding:10px 20px; margin-top:20px; border:none; border-radius:5px; cursor:pointer; background:#000; color:#fff; }
+</style>
+</head>
+<body>
+
+<h1 id="greeting"></h1>
+<h2 id="score"></h2>
+<p id="message"></p>
+
+<button onclick="location.href='quiz1.html'">Try Again</button>
+
+<script>
+// Get name and score from URL
+let params = new URLSearchParams(window.location.search);
+let name = params.get('name') || "Player";
+let score = params.get('score') || 0;
+
+// Show result
+document.getElementById('greeting').innerText = `Hi ${name}😄!`;
+document.getElementById('score').innerText = `Your Score: ${score}/5`;
+
+// Simple message based on score
+let msg = "";
+if(score==5) msg="Excellent! You are a quiz master!";
+else if(score>=3) msg="Great job! Keep learning!";
+else msg="Good effort! Try again to improve!";
+document.getElementById('message').innerText = msg;
+</script>
+
+</body>
+</html>

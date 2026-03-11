@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz</title>
+<style>
+body { display:flex;
+     flex-direction:column;
+      justify-content:center;
+       align-items:center; 
+       height:100vh;
+        margin:0;
+         font-family:Arial,sans-serif; 
+         background:#808080; 
+         color:#fff; 
+         text-align:center;
+         }
+#quiz-container { width:90%;
+     max-width:500px;
+      background:#333; 
+      padding:20px; 
+      border-radius:10px; 
+    }
+#timer { position:absolute;
+     top:10px; 
+     right:20px; 
+     font-weight:bold;
+      font-size:18px;
+     }
+button { padding:10px 15px; 
+    margin:8px; border:none;
+     border-radius:5px; 
+     cursor:pointer; }
+.option { background:#000; 
+    color:#fff;
+     width:100%;
+      text-align:left;
+     }
+#finishBtn { background:green; color:#fff; }
+</style>
+</head>
+<body>
+<div id="timer">15</div>
+<div id="quiz-container">
+  <h2 id="question">Question text</h2>
+  <div>
+    <button class="option" onclick="checkAnswer(0)">Option 1</button>
+    <button class="option" onclick="checkAnswer(1)">Option 2</button>
+    <button class="option" onclick="checkAnswer(2)">Option 3</button>
+    <button class="option" onclick="checkAnswer(3)">Option 4</button>
+  </div>
+</div>
+
+<script>
+// Get user name from query
+let params = new URLSearchParams(window.location.search);
+let username = params.get('name') || "Player";
+
+// Questions array
+let questions = [
+  {q:"What is 2+2?", options:["3","4","5","6"], answer:1},
+  {q:"Capital of India?", options:["Delhi","Mumbai","Kolkata","Chennai"], answer:0},
+  {q:"Which is a programming language?", options:["HTML","CSS","Python","Photoshop"], answer:2},
+  {q:"Sun rises in?", options:["West","East","North","South"], answer:1},
+  {q:"5 x 5 = ?", options:["10","20","25","30"], answer:2}
+];
+
+let current = 0;
+let score = 0;
+let timeLeft = 15;
+let timerInterval = null;
+
+// Display question
+function showQuestion() {
+  if(current >= questions.length){
+    // go to result page
+    window.location.href = `result.html?name=${encodeURIComponent(username)}&score=${score}`;
+    return;
+  }
+  document.getElementById('question').innerText = questions[current].q;
+  let opts = document.querySelectorAll('.option');
+  for(let i=0;i<opts.length;i++){
+    opts[i].innerText = questions[current].options[i];
+    opts[i].style.background="#000";
+    opts[i].disabled=false;
+  }
+  timeLeft = 15;
+  document.getElementById('timer').innerText = timeLeft;
+  clearInterval(timerInterval);
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    document.getElementById('timer').innerText = timeLeft;
+    if(timeLeft<=0){
+      nextQuestion();
+    }
+  },1000);
+}
+
+// When option clicked
+function checkAnswer(index){
+  if(index === questions[current].answer) score++;
+  nextQuestion();
+}
+
+// Move to next question
+function nextQuestion(){
+  clearInterval(timerInterval);
+  current++;
+  if(current === questions.length){
+    // last question finish button
+    let opts = document.querySelectorAll('.option');
+    for(let btn of opts) btn.style.display="none";
+    let finishBtn = document.createElement('button');
+    finishBtn.id="finishBtn";
+    finishBtn.innerText="Finish Quiz";
+    finishBtn.onclick = ()=>{ 
+      window.location.href = `quiz3.html?name=${encodeURIComponent(username)}&score=${score}`; 
+    };
+    document.getElementById('quiz-container').appendChild(finishBtn);
+    document.getElementById('question').innerText="All done!";
+    document.getElementById('timer').innerText="";
+    return;
+  }
+  showQuestion();
+}
+
+// Initialize first question
+showQuestion();
+</script>
+</body>
+</html>

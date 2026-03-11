@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Welcome</title>
+<style>
+  body { display:flex; justify-content:center; 
+    align-items:center; 
+    height:100vh;
+     margin:0;
+      flex-direction:column;
+       text-align:center;
+        background:#808080;
+         color:#fff;
+          font-family:Arial,sans-serif;
+         }
+  input { padding:10px; 
+    width:250px;
+     margin:10px 0;
+      border:2px solid #000;
+       border-radius:5px; 
+    }
+  button { padding:8px 15px; 
+    margin:5px; 
+    border:none;
+     border-radius:3px;
+      cursor:pointer; }
+  
+</style>
+</head>
+<body>
+<h1>Welcome to the Quiz!</h1>
+<p>Test your knowledge with our fun and interactive quiz.</p>
+<input type="text" id="username" placeholder="Enter your name">
+<div>
+  <button onclick="startQuiz()">Start Quiz</button>
+  <button onclick="alert('This quiz will test your knowledge. Click Start to begin!')">Learn More</button>
+</div>
+
+<script>
+function startQuiz() {
+  let name = document.getElementById('username').value;
+  if(!name) alert("Please enter your name!");
+  else window.location.href = "quiz2.html?name=" + encodeURIComponent(name);
+}
+</script>
+</body>
+</html>
